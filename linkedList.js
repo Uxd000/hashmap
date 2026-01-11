@@ -1,4 +1,4 @@
-import Node from "./node";
+import Node from "./node.js";
 
 class LinkedList{
     
@@ -71,32 +71,46 @@ class LinkedList{
 
     keyValue(key) {
         const arrOfKeyValue = [];
+        if (!this.list) return arrOfKeyValue;
 
-        const recursive = (node) => {
-        arrOfKeyValue.push(node[key]);
-
-        if (!node.nextNode) return;
-
-        return recursive(node.nextNode);
-        };
-
-        this.list.filter(Boolean).forEach(recursive);
+        if (Array.isArray(this.list)) {
+            const recursive = (node) => {
+                arrOfKeyValue.push(node[key]);
+                if (!node.nextNode) return;
+                return recursive(node.nextNode);
+            };
+            this.list.filter(Boolean).forEach(recursive);
+        } else {
+            const recursive = (node) => {
+                arrOfKeyValue.push(node[key]);
+                if (!node.nextNode) return;
+                return recursive(node.nextNode);
+            };
+            recursive(this.list);
+        }
 
         return arrOfKeyValue;
     }
 
     entries() {
         const arrOfKeyValue = [];
+        if (!this.list) return arrOfKeyValue;
 
-        const recursive = (node) => {
-        arrOfKeyValue.push([node.key, node.value]);
-
-        if (!node.nextNode) return;
-
-        return recursive(node.nextNode);
-        };
-
-        this.list.filter(Boolean).forEach(recursive);
+        if (Array.isArray(this.list)) {
+            const recursive = (node) => {
+                arrOfKeyValue.push([node.key, node.value]);
+                if (!node.nextNode) return;
+                return recursive(node.nextNode);
+            };
+            this.list.filter(Boolean).forEach(recursive);
+        } else {
+            const recursive = (node) => {
+                arrOfKeyValue.push([node.key, node.value]);
+                if (!node.nextNode) return;
+                return recursive(node.nextNode);
+            };
+            recursive(this.list);
+        }
 
         return arrOfKeyValue;
     }

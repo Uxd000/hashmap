@@ -1,5 +1,7 @@
-import Node from "./node";
-import LinkedList from "./linkedList";
+import LinkedList from "./linkedList.js";
+import Node from "./node.js";
+
+const list = new LinkedList();
 
 
 class hashMap{
@@ -7,7 +9,7 @@ class hashMap{
 
     constructor(){
         this.loadFactor = 0.75;
-        this.capacityNew = capacity;
+        this.capacityNew = this.capacity;
         this.arrayOfBucket = [];
     }
 
@@ -25,24 +27,38 @@ class hashMap{
 
     set(key,value){
         const hashCode = this.hash(key);
-
-        if(!this.arrayOfBucket[hashCode])
+        if(!this.arrayOfBucket[hashCode]) {
             this.arrayOfBucket[hashCode] = new Node(key,value);
-        
-        const list = new LinkedList(this.arrayOfBucket[hashCode]);
-
-        const contains = list.includes(key);
-
-        if(contains){
-            list.update(key,value);
         } else {
-            list.append(key,value);
-
-            if(this.length() > this.capacityNew * this.loadFactor){
-                this.capacityNew = this.capacityNew + this.capacity;
+            const list = new LinkedList(this.arrayOfBucket[hashCode]);
+            if (list.contains(key)) {
+                list.update(key,value);
+            } else {
+                list.append(key,value);
             }
         }
+
+        if(this.length() > this.capacityNew * this.loadFactor){
+            this.capacityNew *= 2;
+            const entries = this.getEntries();
+            this.arrayOfBucket = [];
+            this.grow(entries);
+        }
+     
     }
+
+    grow(entries){
+        if(!entries) entries = this.getEntries();
+        this.arrayOfBucket = [];
+        for(const [k,v] of entries){
+            const hashCode = this.hash(k);
+            if(!this.arrayOfBucket[hashCode]) this.arrayOfBucket[hashCode] = new Node(k,v);
+            else {
+                const list = new LinkedList(this.arrayOfBucket[hashCode]);
+                list.append(k,v);
+            }
+        }
+   }
     
 
     get(key){
@@ -59,14 +75,10 @@ class hashMap{
 
 
     has(key){
-
         const hashCode = this.hash(key);
-
         if(!this.arrayOfBucket[hashCode]) return false;
-
         const list = new LinkedList(this.arrayOfBucket[hashCode]);
-
-        return list.includes(key);
+        return list.contains(key); 
     }
 
 

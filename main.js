@@ -1,25 +1,31 @@
-import HashMap from "./hashMap";
+console.log("main.js starting");
+import hashMap from "./hashMap.js";
 
-const test = new HashMap();
+try {
 
-test.set("apple", "red");
-test.set("banana", "yellow");
-test.set("carrot", "orange");
-test.set("dog", "brown");
-test.set("elephant", "gray");
-test.set("frog", "green");
-test.set("grape", "purple");
-test.set("hat", "black");
-test.set("ice cream", "white");
-test.set("jacket", "blue");
-test.set("kite", "pink");
-test.set("lion", "golden");
-test.set("moon", "wait");
-test.set("glue", "wait");
-test.set("now", "wait");
+    const test = new hashMap();
 
-test.remove('ice cream')
+    test.set("apple", "red");
+    test.set("banana", "yellow");
+    test.set("carrot", "orange");
+    test.set("dog", "brown");
+    test.set("elephant", "gray");
+    test.set("frog", "green");
+    test.set("grape", "purple");
+    test.set("hat", "black");
+    test.set("ice cream", "white");
+    test.set("jacket", "blue");
+    test.set("kite", "pink");
+    test.set("lion", "golden");
+    test.set("moon", "wait");
+    test.set("glue", "wait");
+    test.set("now", "wait");
 
-console.log(test.length())
+    test.remove('ice cream');
 
-test.display()
+    console.log(test.length());
+
+    test.display();
+} catch (err) {
+    console.error("Unhandled error:", err);
+}
