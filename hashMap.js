@@ -43,7 +43,92 @@ class hashMap{
             }
         }
     }
-
-
     
+
+    get(key){
+
+        const hashCode = this.hash(key);
+
+        if(!this.arrayOfBucket[hashCode]) return false;
+
+        const list = new LinkedList(this.arrayOfBucket[hashCode]);
+
+        return list.get(key);
+
+    }
+
+
+    has(key){
+
+        const hashCode = this.hash(key);
+
+        if(!this.arrayOfBucket[hashCode]) return false;
+
+        const list = new LinkedList(this.arrayOfBucket[hashCode]);
+
+        return list.includes(key);
+    }
+
+
+    remove(key){
+
+        const hashCode = this.hash(key);
+
+        if(!this.arrayOfBucket[hashCode]) return false;
+
+        this.arrayOfBucket[hashCode] = null;
+        
+        return true;
+    }
+
+
+    length(key){
+
+        let total = 0;
+
+        for(let bucket of this.arrayOfBucket){
+            if (!bucket) continue;
+
+            const list = new LinkedList(bucket);
+            total += list.size();
+        }
+
+        return total;
+    }
+
+
+    clear(){
+        this.arrayOfBucket.splice(0);
+    }
+
+
+    getKeys(){
+
+        const list = new LinkedList(this.arrayOfBucket);
+        return list.keyValue("key");
+    }
+
+
+    getValues(){
+        const list = new LinkedList(this.arrayOfBucket);
+        return list.keyValue("value");
+    }
+
+
+    getEntries(){
+        const list = new LinkedList(this.arrayOfBucket);
+        return list.entries();
+    }
+
+
+    display(){
+        console.log("Array of Buckets",
+            this.arrayOfBucket,
+            "New Capacity",
+            this.capacityNew
+        );
+    }
+
 }
+
+export default hashMap;
